@@ -40,10 +40,12 @@ Application. It deploys by itself after a merge to `main`, once the commit's
 `check` run is green (release `on-merge` in the Deployment Repo). Entering it
 takes an application role.
 
-Only the newest commit of `main` whose `check` run is green deploys: commits
-merged while an earlier one still waits are skipped. A commit that does not
-build or start on the apps host is held back, and the running version keeps
-serving.
+The apps host deploys the tip of `main` once the tip's own `check` run is
+green. When several merges land while it waits, only the newest tip deploys
+and the earlier ones are skipped. A tip whose checks are still pending or have
+failed is never replaced by an older green commit: the host waits. A commit
+that does not build or start on the apps host is held back, and the running
+version keeps serving.
 
 The apps host adds Lazurio's shell element to every page it serves
 (`<lazurio-buddy version="production">`, from `/.lazurio/shell.js` on the same
