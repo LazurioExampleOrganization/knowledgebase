@@ -59,6 +59,9 @@ show. The host does not deliver that document yet, so today the element draws
 nothing, even for a person who has Buddy. Once it does, a person without
 Buddy still sees nothing. The Module itself carries nothing for it.
 
+Each deployment leaves a receipt on the apps host: which commit it replaced,
+which one it deployed, when, and whether the new version answered healthy.
+
 ## Develop
 
 ```sh
