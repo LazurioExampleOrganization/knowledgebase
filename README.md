@@ -46,10 +46,11 @@ neutral or skipped. When several merges land while it waits, only the newest
 tip deploys and the earlier ones are skipped. A tip with a check still pending
 or failed is never replaced by an older green commit: the host waits. A commit
 that does not build on the apps host is held back while the running version
-keeps serving. A commit that builds but does not answer healthy is stopped and
-the previous version started again; only if that previous version does not
-answer healthy either does the App stay down until a fix is deployed. Either
-way the commit is held back from later tries.
+keeps serving. A commit that builds but does not answer healthy triggers a
+return: the host stops it and tries to start the previous version again. The
+App can stay down when the previous version does not answer healthy either, or
+when the stop of the new version cannot be confirmed, because the host then
+starts nothing more. Either way the commit is held back from later tries.
 
 The apps host adds Lazurio's shell element to every page it serves
 (`<lazurio-buddy version="production">`, from `/.lazurio/shell.js` on the same
