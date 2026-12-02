@@ -52,6 +52,11 @@ App can stay down when the previous version does not answer healthy either, or
 when the stop of the new version cannot be confirmed, because the host then
 starts nothing more. Either way the commit is held back from later tries.
 
+Only the apps host's gateway reaches the App. The host serves it on a Unix
+socket that only the gateway's group may open, no longer on a loopback port,
+so another Application on the same host cannot connect to it (Machines
+v0.12.284, from 2026-12-02).
+
 The apps host adds Lazurio's shell element to every page it serves
 (`<lazurio-buddy version="production">`, from `/.lazurio/shell.js` on the same
 origin). The element decides from the person's account document what to
