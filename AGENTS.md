@@ -59,7 +59,10 @@ cd app/v2
 bun install --frozen-lockfile
 bun run check
 bun test
-lazurio module setup <path to the module> --root <Lazurio Folder> --json
 ```
 
-The expected `module setup` status is `current`.
+Where the installed `lazurio` offers `module setup`, also run
+`lazurio module setup <path to the module> --root <Lazurio Folder> --json`; the
+expected status is `current`. The installed Platform CLI does not offer it yet
+(Lazurio/LazurioPlatform#423). Then say in the pull request that it was not run;
+its absence alone does not block a review.
